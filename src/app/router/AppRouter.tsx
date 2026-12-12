@@ -153,6 +153,9 @@ const SocialLinkFormPage = lazy(() =>
 const HomeSectionsPage = lazy(() =>
   import('@/features/homeSections').then((m) => ({ default: m.HomeSectionsPage })),
 )
+const SearchTabsPage = lazy(() =>
+  import('@/features/searchTabs').then((m) => ({ default: m.SearchTabsPage })),
+)
 const PageHeroesListPage = lazy(() =>
   import('@/features/pages').then((m) => ({ default: m.PageHeroesListPage })),
 )
@@ -251,6 +254,7 @@ const router = createBrowserRouter([
       { path: 'social-links/new', element: lazyRoute(<SocialLinkFormPage />) },
       { path: 'social-links/:id/edit', element: lazyRoute(<SocialLinkFormPage />) },
       { path: 'home-sections', element: lazyRoute(<HomeSectionsPage />) },
+      { path: 'search-tabs', element: lazyRoute(<SearchTabsPage />) },
       { path: 'pages', element: lazyRoute(<PageHeroesListPage />) },
       { path: 'pages/new', element: lazyRoute(<PageHeroFormPage />) },
       // Heroes are keyed by page_key, not an opaque id.
