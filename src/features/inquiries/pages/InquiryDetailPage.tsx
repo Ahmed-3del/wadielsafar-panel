@@ -3,7 +3,9 @@ import { Card, Select } from '@/components/ui'
 import { Spinner, ErrorState } from '@/components/feedback'
 import { extractErrorMessage } from '@/services/api/client'
 import { formatDate, formatDateTime } from '@/utils/formatDate'
+import { InquiryAttachments } from '../components/InquiryAttachments'
 import { InquiryStatusBadge } from '../components/InquiryStatusBadge'
+import { PassportText } from '../components/PassportText'
 import { useInquiry } from '../hooks/useInquiry'
 import { useUpdateInquiryStatus } from '../hooks/useUpdateInquiryStatus'
 import { INQUIRY_STATUSES, type InquiryStatus } from '../types'
@@ -76,6 +78,13 @@ export function InquiryDetailPage() {
             </dl>
           </div>
         )}
+
+        <InquiryAttachments inquiryId={inquiry.id} attachments={inquiry.attachments ?? []} />
+        {(inquiry.attachments ?? [])
+          .filter((attachment) => attachment.kind === 'passport')
+          .map((attachment) => (
+            <PassportText key={attachment.id} inquiryId={inquiry.id} attachment={attachment} />
+          ))}
 
         <div>
           <p className="text-sm text-stone-500">Message</p>
