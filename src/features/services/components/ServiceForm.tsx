@@ -119,7 +119,7 @@ export function ServiceForm({
               <MediaUploadField
                 id="image"
                 accept="image"
-                shape="photo"
+                shape="icon"
                 value={field.value ?? ''}
                 onChange={field.onChange}
                 onBlur={field.onBlur}

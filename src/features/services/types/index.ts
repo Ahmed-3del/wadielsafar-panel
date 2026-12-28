@@ -28,6 +28,16 @@ export const SERVICE_ICONS = [
   { value: 'gift', label: 'Gift' },
   { value: 'book', label: 'Book (study)' },
   { value: 'mosque', label: 'Mosque (Umrah)' },
+  // The client's illustrated set for the home page strip: navy line art with
+  // gold accents on a pale round ground. Pick these for the eight add-on tiles.
+  { value: 'car-rental', label: 'Car rental (illustrated)' },
+  { value: 'airport-transfer', label: 'Airport transfer (illustrated)' },
+  { value: 'international-licence', label: 'International licence (illustrated)' },
+  { value: 'travel-insurance', label: 'Travel insurance (illustrated)' },
+  { value: 'sim-internet', label: 'SIM and internet (illustrated)' },
+  { value: 'activities-tours', label: 'Activities and tours (illustrated)' },
+  { value: 'instant-visa', label: 'Instant visa (illustrated)' },
+  { value: 'free-consultation', label: 'Free consultation (illustrated)' },
 ] as const
 
 export type ServiceIcon = (typeof SERVICE_ICONS)[number]['value']
