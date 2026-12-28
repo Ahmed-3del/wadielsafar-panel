@@ -14,7 +14,7 @@
  * only export the component — react-refresh's rule for it.
  */
 export const IMAGE_SHAPES = {
-  // PackageCard, CruiseCard, HotelCard, OfferCard, VisaCard, ServicesGrid.
+  // PackageCard, CruiseCard, HotelCard, OfferCard, VisaCard.
   photo: {
     box: 'aspect-video rounded-lg',
     fit: 'cover' as const,
@@ -41,6 +41,17 @@ export const IMAGE_SHAPES = {
     fit: 'cover' as const,
     crop: { aspect: 4, shape: 'rect' as const },
     hint: 'Shown as a wide, short banner across the full page width, cropped to fill it — the middle of the image is kept, the edges are trimmed first. At least 1920×480px.',
+  },
+  // ServicesGrid: the homepage's row of service tiles. An uploaded image
+  // takes the place of the tile's drawn icon, inside the same small circle and
+  // at the same size, so it is shown whole — never cropped. Cropping it to a
+  // wide photo here, and then again to a circle on the site, is what made
+  // uploaded icons look wrong.
+  icon: {
+    box: 'aspect-square rounded-full p-4',
+    fit: 'contain' as const,
+    crop: null,
+    hint: 'Shown as a small icon in the round tile, in full and at the same size as the other icons — never cropped. A square, transparent PNG or SVG of the mark alone works best.',
   },
   // Partner and certificate logos, an airline mark: never cropped, because a
   // logo cut at the edge is a logo nobody recognises.
